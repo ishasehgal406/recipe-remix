@@ -9,7 +9,7 @@ A terminal-based Python program that helps you decide what to cook based on the 
 
 | File | Purpose |
 |------|---------|
-| `recipe_remix.py` | Main program — run this file |
+| `recipe_remix.py` | Main program - run this file |
 | `recipes.json` | Offline recipe database (starts with 25 recipes) |
 | `pantry.json` | Stores your current pantry inventory and quantities |
 | `meal_plan.json` | Stores your daywise meal plans |
@@ -108,4 +108,4 @@ Once running, you will see the main menu with the following options:
 
 ---
 
-*ITP Final Project — University of Sydney*
+*ITP Final Project - University of Sydney*
