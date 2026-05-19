@@ -1,3 +1,9 @@
+# Ignore dynamically generated user state files
+pantry.json
+meal_plan.json
+cook_history.json
+shopping_list.txt
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

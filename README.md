@@ -1,6 +1,5 @@
 # 🍳 Recipe Remix
 ### Fridge-to-Feed Meal Helper
-*Version 4.0.0*
 
 A terminal-based Python program that helps you decide what to cook based on the ingredients you already have in your pantry. It features a complete offline local database, interactive meal planning, pantry inventory management, cook history tracking, and advanced analytics!
 

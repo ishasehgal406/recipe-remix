@@ -1,8 +1,10 @@
 """
 =============================================================================
-  Recipe Remix — Fridge-to-Feed Meal Helper
+  Recipe Remix - Fridge-to-Feed Meal Helper
 =============================================================================
-  File    : recipe_remix.py
+  To run this project: Execute this file (recipe_remix.py)
+  Execution command (Ed/Mac/Linux): python3 recipe_remix.py
+  Execution command (Windows Local): python recipe_remix.py
 
   Features:
     - 25 starter recipes stored in a local JSON database
@@ -36,7 +38,7 @@ if sys.stderr.encoding and sys.stderr.encoding.lower() != "utf-8":
 
 
 # ===========================================================================
-# SECTION 0 — CONFIGURATION & CONSTANTS
+# SECTION 0 - CONFIGURATION & CONSTANTS
 # ===========================================================================
 
 RECIPES_FILE       = "recipes.json"
@@ -47,7 +49,7 @@ MEAL_PLAN_FILE     = "meal_plan.json"
 
 ALL_MEAT_CATEGORIES = ["Beef", "Chicken", "Lamb", "Pork", "Seafood", "Goat"]
 
-# Ingredients considered rare/exotic — used to penalise difficulty score
+# Ingredients considered rare/exotic - used to penalise difficulty score
 RARE_INGREDIENTS = {
     "saffron", "truffle", "anchovies", "capers", "miso paste", "tahini",
     "gochujang", "fish sauce", "oyster sauce", "tamarind", "galangal",
@@ -85,7 +87,7 @@ SUBSTITUTIONS = {
     "sour cream":      ["greek yogurt", "creme fraiche"],
 }
 
-# Global filter state — shared across the whole program (LO6: globals)
+# Global filter state - shared across the whole program (LO6: globals)
 ACTIVE_FILTERS = {
     "diet":        None,    # None | "Veg" | "Egg" | "Non-Veg"
     "non_veg_sub": [],      # specific meat subcategories when diet = Non-Veg
@@ -93,16 +95,16 @@ ACTIVE_FILTERS = {
     "difficulty":  None,    # None | "Easy" | "Medium" | "Hard"
 }
 
-# We will use load_meal_plan() and save_meal_plan() to manage state daywise.
+# I have used load_meal_plan() and save_meal_plan() to manage state daywise.
 # The structure in MEAL_PLAN_FILE will be:
 # { "YYYY-MM-DD": { "Breakfast": recipe_dict|None, "Lunch": recipe_dict|None, "Dinner": recipe_dict|None, "Snack": recipe_dict|None } }
 
-# Cached last search results — used by Shopping List export
+# Cached last search results - used by Shopping List export
 _last_search_results = []
 
 
 # ===========================================================================
-# SECTION 1 — STARTER RECIPE DATA  (written to file on first run)
+# SECTION 1 - STARTER RECIPE DATA  (written to file on first run)
 # ===========================================================================
 
 STARTER_RECIPES = [
@@ -446,7 +448,7 @@ STARTER_RECIPES = [
 
 
 # ===========================================================================
-# SECTION 2 — DATA LAYER  (load / save / init)
+# SECTION 2 - DATA LAYER  (load / save / init)
 # ===========================================================================
 
 def initialise_recipes():
@@ -525,7 +527,7 @@ def get_all_areas():
 
 
 # ===========================================================================
-# SECTION 3 — SCORING ENGINE & AUTO DIFFICULTY RATER
+# SECTION 3 - SCORING ENGINE & AUTO DIFFICULTY RATER
 # ===========================================================================
 
 def calculate_difficulty(recipe):
@@ -581,7 +583,7 @@ def score_recipe(recipe, pantry_names):
 
 
 # ===========================================================================
-# SECTION 4 — RECURSIVE SUBSTITUTION RESOLVER  (LO8)
+# SECTION 4 - RECURSIVE SUBSTITUTION RESOLVER  (LO8)
 # ===========================================================================
 
 def resolve_substitutions(ingredient, visited=None):
@@ -601,7 +603,7 @@ def resolve_substitutions(ingredient, visited=None):
 
     key = ingredient.lower()
     if key in visited:
-        return []                       # base case — stop recursion
+        return []                       # base case - stop recursion
 
     visited.add(key)
 
@@ -620,7 +622,7 @@ def resolve_substitutions(ingredient, visited=None):
 
 
 # ===========================================================================
-# SECTION 5 — FILTERS
+# SECTION 5 - FILTERS
 # ===========================================================================
 
 def is_recipe_allowed(recipe):
@@ -748,7 +750,7 @@ def _set_difficulty_filter():
 
 
 # ===========================================================================
-# SECTION 6 — PANTRY MANAGEMENT
+# SECTION 6 - PANTRY MANAGEMENT
 # ===========================================================================
 
 def manage_pantry():
@@ -819,7 +821,7 @@ def _remove_pantry_item(pantry):
 
 
 # ===========================================================================
-# SECTION 7 — RECIPE SEARCH
+# SECTION 7 - RECIPE SEARCH
 # ===========================================================================
 
 def search_recipes():
@@ -964,7 +966,7 @@ def _display_search_results(results):
 
 
 # ===========================================================================
-# SECTION 8 — ADD YOUR OWN RECIPE
+# SECTION 8 - ADD YOUR OWN RECIPE
 # ===========================================================================
 
 def add_recipe():
@@ -1024,7 +1026,7 @@ def add_recipe():
 
 
 # ===========================================================================
-# SECTION 9 — MANAGE SAVED RECIPES
+# SECTION 9 - MANAGE SAVED RECIPES
 # ===========================================================================
 
 def manage_saved_recipes():
@@ -1183,7 +1185,7 @@ def _edit_recipe_ingredients(recipe):
 
 
 # ===========================================================================
-# SECTION 10 — SERVING SIZE SCALER
+# SECTION 10 - SERVING SIZE SCALER
 # ===========================================================================
 
 def scale_recipe_display(recipe):
@@ -1222,7 +1224,7 @@ def scale_recipe_display(recipe):
 
 
 # ===========================================================================
-# SECTION 11 — MEAL PLANNER
+# SECTION 11 - MEAL PLANNER
 # ===========================================================================
 
 def meal_planner():
@@ -1240,7 +1242,7 @@ def meal_planner():
         # Display current plan
         for slot in ["Breakfast", "Lunch", "Dinner", "Snack"]:
             recipe = day_plan.get(slot)
-            entry = recipe.get("name", "—") if recipe else "— (empty)"
+            entry = recipe.get("name", "-") if recipe else "- (empty)"
             print(f"   {slot:<12}: {entry}")
 
         print("\n---------------------------------------------------------------------------")
@@ -1422,7 +1424,7 @@ def _aggregated_shopping_list(target_date):
 
     pantry_names = set(load_pantry().keys())
 
-    # LO7: summation — accumulate needed quantities across all planned recipes
+    # LO7: summation - accumulate needed quantities across all planned recipes
     needed = {}
     for recipe in plan_recipes:
         for ing in recipe.get("ingredients", []):
@@ -1451,7 +1453,7 @@ def _aggregated_shopping_list(target_date):
 
 
 # ===========================================================================
-# SECTION 12 — COOK HISTORY  (LO11: file I/O with datetime)
+# SECTION 12 - COOK HISTORY  (LO11: file I/O with datetime)
 # ===========================================================================
 
 def log_cooked(recipe, pantry):
@@ -1600,7 +1602,7 @@ def _edit_history_entry(history, idx):
 
 
 # ===========================================================================
-# SECTION 13 — ANALYTICS DASHBOARD
+# SECTION 13 - ANALYTICS DASHBOARD
 # ===========================================================================
 
 def show_analytics():
@@ -1703,7 +1705,7 @@ def show_analytics():
 
 
 # ===========================================================================
-# SECTION 14 — SHOPPING LIST EXPORT
+# SECTION 14 - SHOPPING LIST EXPORT
 # ===========================================================================
 
 def export_shopping_list():
@@ -1745,7 +1747,7 @@ def export_shopping_list():
                     combined[m] = {"qty": 0, "unit": u}
                 combined[m]["qty"] += amt
                 
-        lines = ["COMBINED SHOPPING LIST — Recipe Remix", "=" * 52, ""]
+        lines = ["COMBINED SHOPPING LIST - Recipe Remix", "=" * 52, ""]
         for name, data in sorted(combined.items()):
             subs     = resolve_substitutions(name)
             sub_text = f"  ->  Sub: {subs[0]}" if subs else ""
@@ -1760,7 +1762,7 @@ def export_shopping_list():
         recipe  = entry["recipe"]
         missing = entry["missing"]
         lines   = [
-            f"SHOPPING LIST — {recipe.get('name','?').upper()}",
+            f"SHOPPING LIST - {recipe.get('name','?').upper()}",
             "=" * 52, "",
             f"  Serves    : {recipe.get('servings','?')}",
             f"  Difficulty: {calculate_difficulty(recipe)}", "",
@@ -1795,11 +1797,11 @@ def _write_shopping_list(lines):
 
 
 # ===========================================================================
-# SECTION 15 — MAIN MENU
+# SECTION 15 - MAIN MENU
 # ===========================================================================
 
 def main_menu():
-    """Application entry point — main loop with numbered menu options."""
+    """Application entry point - main loop with numbered menu options."""
     initialise_recipes()
 
     while True:
@@ -1855,7 +1857,7 @@ def main_menu():
 
 
 # ===========================================================================
-# SECTION 16 — TEST SUITE  (LO9)
+# SECTION 16 - TEST SUITE  (LO9)
 # ===========================================================================
 # Run with:  python recipe_remix.py --test
 
@@ -1866,7 +1868,7 @@ def run_tests():
     Tests cover: scoring, difficulty, recursion, filters, data helpers.
     """
     print("=" * 60)
-    print("  RECIPE REMIX — TEST SUITE")
+    print("  RECIPE REMIX - TEST SUITE")
     print("=" * 60)
     passed = 0
     failed = 0
@@ -1886,7 +1888,7 @@ def run_tests():
         assert_equal(description, bool(value), True)
 
     # ------------------------------------------------------------------
-    # score_recipe — full match
+    # score_recipe - full match
     r1 = {"ingredients": [
         {"name": "eggs",   "amount": 2, "unit": "whole"},
         {"name": "butter", "amount": 1, "unit": "tbsp"},
@@ -1896,19 +1898,19 @@ def run_tests():
     assert_equal("Full match: matched count is 2", len(matched), 2)
     assert_equal("Full match: no missing items",   missing, [])
 
-    # score_recipe — zero match
+    # score_recipe - zero match
     score2, matched2, missing2 = score_recipe(r1, {"flour", "milk"})
     assert_equal("Zero match score is 0",          score2,   0.0)
     assert_equal("Zero match: matched list empty", matched2, [])
     assert_equal("Zero match: both items missing", len(missing2), 2)
 
-    # score_recipe — partial match (1 of 2)
+    # score_recipe - partial match (1 of 2)
     score3, matched3, missing3 = score_recipe(r1, {"eggs"})
     assert_true("Partial match score between 0 and 100", 0 < score3 < 100)
     assert_equal("Partial match: 1 matched",  matched3, ["eggs"])
     assert_equal("Partial match: 1 missing",  missing3, ["butter"])
 
-    # score_recipe — empty recipe
+    # score_recipe - empty recipe
     score4, _, _ = score_recipe({"ingredients": []}, {"eggs"})
     assert_equal("Empty recipe scores 0", score4, 0.0)
 
@@ -1934,7 +1936,7 @@ def run_tests():
     assert_equal("Recipe with 3 rare ingredients -> Hard", calculate_difficulty(hard_r), "Hard")
 
     # ------------------------------------------------------------------
-    # resolve_substitutions — recursion
+    # resolve_substitutions - recursion
     subs_butter = resolve_substitutions("butter")
     assert_true("Butter has at least one substitute",      len(subs_butter) > 0)
     assert_true("Margarine is a substitute for butter",    "margarine" in subs_butter)
@@ -1958,7 +1960,7 @@ def run_tests():
                  get_ingredient_names(r_names), ["garlic", "onion"])
 
     # ------------------------------------------------------------------
-    # is_recipe_allowed — filter logic
+    # is_recipe_allowed - filter logic
     original_filters = dict(ACTIVE_FILTERS)     # save state
 
     ACTIVE_FILTERS["diet"]       = "Veg"
