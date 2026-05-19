@@ -9,7 +9,7 @@ A terminal-based Python program that helps you decide what to cook based on the 
 
 | File | Purpose |
 |------|---------|
-| `recipe_remix_v4.py` | Main program — run this file |
+| `recipe_remix.py` | Main program — run this file |
 | `recipes.json` | Offline recipe database (starts with 25 recipes) |
 | `pantry.json` | Stores your current pantry inventory and quantities |
 | `meal_plan.json` | Stores your daywise meal plans |
@@ -43,14 +43,14 @@ cd "C:\path\to\your\folder"
 ### Run the program
 
 ```
-python -X utf8 recipe_remix_v4.py
+python -X utf8 recipe_remix.py
 ```
 
 > The `-X utf8` flag ensures emoji and box-drawing characters in the terminal display correctly on Windows. Without it, the program may crash on startup or render weird characters.
 
 To run the built-in test suite:
 ```
-python recipe_remix_v4.py --test
+python recipe_remix.py --test
 ```
 
 ---
@@ -103,8 +103,8 @@ Once running, you will see the main menu with the following options:
 
 | Problem | Solution |
 |---------|----------|
-| UI shows garbled characters / crash on startup | Make sure to use `python -X utf8 recipe_remix_v4.py` |
-| `python` command not found | Try `python3 -X utf8 recipe_remix_v4.py` instead |
+| UI shows garbled characters / crash on startup | Make sure to use `python -X utf8 recipe_remix.py` |
+| `python` command not found | Try `python3 -X utf8 recipe_remix.py` instead |
 
 ---
 
