@@ -14,11 +14,11 @@
     - Serving size scaler
     - Multi-recipe meal planner with recursive feasibility check
     - Add your own recipes
-    - Cook history log (written to file, LO9 file I/O)
-    - Analytics dashboard (LO7: max, min, count, sum, traverse)
+    - Cook history log (written to file)
+    - Analytics dashboard (max, min, count, sum, traverse)
     - Shopping list export (single recipe or combined plan)
     - Diet, cuisine, and difficulty filters
-    - Recursive substitution resolver (LO8)
+    - Recursive substitution resolver
 
   Run tests:  python recipe_remix.py --test
 =============================================================================
@@ -87,7 +87,7 @@ SUBSTITUTIONS = {
     "sour cream":      ["greek yogurt", "creme fraiche"],
 }
 
-# Global filter state - shared across the whole program (LO6: globals)
+# Global filter state - shared across the whole program
 ACTIVE_FILTERS = {
     "diet":        None,    # None | "Veg" | "Egg" | "Non-Veg"
     "non_veg_sub": [],      # specific meat subcategories when diet = Non-Veg
@@ -570,7 +570,7 @@ def score_recipe(recipe, pantry_names):
     if total == 0:
         return 0.0, [], []
 
-    # LO7: traverse list, count matched vs missing
+    # Traverse list, count matched vs missing
     matched = [name for name in ing_names if name in pantry_names]
     missing = [name for name in ing_names if name not in pantry_names]
 
@@ -583,7 +583,7 @@ def score_recipe(recipe, pantry_names):
 
 
 # ===========================================================================
-# SECTION 4 - RECURSIVE SUBSTITUTION RESOLVER  (LO8)
+# SECTION 4 - RECURSIVE SUBSTITUTION RESOLVER
 # ===========================================================================
 
 def resolve_substitutions(ingredient, visited=None):
@@ -764,7 +764,7 @@ def manage_pantry():
 
         if pantry:
             print(f"\n   {'Ingredient':<28} {'Quantity':>10} {'Unit':<10}\n")
-            # LO7: traverse pantry, display each item
+            # Traverse pantry, display each item
             for name, data in sorted(pantry.items()):
                 if isinstance(data, dict):
                     qty = data.get("qty", 0)
@@ -860,7 +860,7 @@ def search_recipes():
     recipes = load_recipes()
     results = []
 
-    # LO7: traverse entire recipe list, score each one
+    # Traverse entire recipe list, score each one
     for recipe in recipes:
         if not is_recipe_allowed(recipe):
             continue
@@ -874,7 +874,7 @@ def search_recipes():
                 "difficulty": calculate_difficulty(recipe),
             })
 
-    # Sort by score descending (LO7: sort/traverse)
+    # Sort by score descending
     results.sort(key=lambda r: r["score"], reverse=True)
     _last_search_results = results
 
@@ -1043,7 +1043,7 @@ def manage_saved_recipes():
             input("   Press Enter...")
             return
 
-        # LO7: traverse and display with index
+        # Traverse and display with index
         for i, r in enumerate(recipes, 1):
             diff = calculate_difficulty(r)
             name = r.get("name", "Untitled")
@@ -1371,7 +1371,7 @@ def _recursive_feasibility_check(recipes, index, pantry_snapshot):
     ingredients = recipe.get("ingredients", [])
     can_make    = True
 
-    # LO7: traverse ingredient list, check quantities
+    # Traverse ingredient list, check quantities
     for ing in ingredients:
         ing_name = ing["name"].lower()
         required = ing["amount"]
@@ -1424,7 +1424,7 @@ def _aggregated_shopping_list(target_date):
 
     pantry_names = set(load_pantry().keys())
 
-    # LO7: summation - accumulate needed quantities across all planned recipes
+    # Summation - accumulate needed quantities across all planned recipes
     needed = {}
     for recipe in plan_recipes:
         for ing in recipe.get("ingredients", []):
@@ -1453,7 +1453,7 @@ def _aggregated_shopping_list(target_date):
 
 
 # ===========================================================================
-# SECTION 12 - COOK HISTORY  (LO11: file I/O with datetime)
+# SECTION 12 - COOK HISTORY
 # ===========================================================================
 
 def log_cooked(recipe, pantry):
@@ -1520,13 +1520,13 @@ def view_cook_history():
             input("   Press Enter...")
             break
         
-        # LO7: count frequency of each recipe
+        # Count frequency of each recipe
         counts = {}
         for entry in history:
             r         = entry.get("recipe", "Unknown")
             counts[r] = counts.get(r, 0) + 1
 
-        # LO7: maximum
+        # Maximum
         most_cooked = max(counts, key=counts.get) if counts else "N/A"
 
         print(f"   Total meals logged : {len(history)}")
@@ -1534,7 +1534,7 @@ def view_cook_history():
         print(f"   {'#':<4} {'Date':<12} {'Slot':<10} {'Recipe':<30} {'Servings':>8}")
         print("   " + "─" * 68)
 
-        # LO7: traverse history, display each entry
+        # Traverse history, display each entry
         for i, entry in enumerate(history, 1):
             date = entry.get('date', entry.get('timestamp', '?').split(' ')[0])
             slot = entry.get('slot', 'Unknown')
@@ -1608,7 +1608,7 @@ def _edit_history_entry(history, idx):
 def show_analytics():
     """
     Crunch the recipe database and pantry to surface useful statistics.
-    Demonstrates LO7: traversal, counting, summation, max, min.
+    Covers traversal, counting, summation, max, and min operations.
     """
     os.system("cls" if os.name == "nt" else "clear")
     print("===========================================================================")
@@ -1626,7 +1626,7 @@ def show_analytics():
 
     total = len(recipes)
 
-    # --- Ingredient frequency: LO7 counting via traversal ---
+    # --- Ingredient frequency: counting via traversal ---
     freq = {}
     for recipe in recipes:
         for ing in recipe.get("ingredients", []):
@@ -1636,12 +1636,12 @@ def show_analytics():
     top_ing       = max(freq, key=freq.get) if freq else "N/A"
     top_ing_count = freq.get(top_ing, 0)
 
-    # --- Difficulty distribution: LO7 counting ---
+    # --- Difficulty distribution: counting ---
     diff_counts = {"Easy": 0, "Medium": 0, "Hard": 0}
     for recipe in recipes:
         diff_counts[calculate_difficulty(recipe)] += 1
 
-    # --- Average ingredients per recipe: LO7 summation ---
+    # --- Average ingredients per recipe: summation ---
     total_ings  = sum(len(r.get("ingredients", [])) for r in recipes)
     avg_ings    = round(total_ings / total, 1)
 
@@ -1652,7 +1652,7 @@ def show_analytics():
         if all(name in pantry_names for name in get_ingredient_names(r))
     )
 
-    # --- Cuisine distribution: LO7 counting ---
+    # --- Cuisine distribution: counting ---
     area_counts = {}
     for r in recipes:
         area            = r.get("area", "Unknown")
@@ -1661,7 +1661,7 @@ def show_analytics():
     top_area       = max(area_counts, key=area_counts.get) if area_counts else "N/A"
     top_area_count = area_counts.get(top_area, 0)
 
-    # --- LO7: max and min by ingredient count ---
+    # --- Max and min by ingredient count ---
     longest  = max(recipes, key=lambda r: len(r.get("ingredients", [])))
     shortest = min(recipes, key=lambda r: len(r.get("ingredients", [])))
 
@@ -1731,7 +1731,7 @@ def export_shopping_list():
     choice = input("   Select: ").strip().upper()
 
     if choice == "A":
-        # LO7: aggregate missing ingredients across all results
+        # Aggregate missing ingredients across all results
         combined = {}
         for entry in _last_search_results:
             recipe = entry["recipe"]
@@ -1857,7 +1857,7 @@ def main_menu():
 
 
 # ===========================================================================
-# SECTION 16 - TEST SUITE  (LO9)
+# SECTION 16 - TEST SUITE
 # ===========================================================================
 # Run with:  python recipe_remix.py --test
 
